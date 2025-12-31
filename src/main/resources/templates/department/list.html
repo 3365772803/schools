@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>院系管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        .btn-add {
+            display: inline-block;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            border: none;
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.6);
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 16px 20px;
+            text-align: center;
+        }
+        thead {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+        }
+        th {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        tbody tr {
+            border-bottom: 1px solid #eee;
+        }
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+        tbody tr:hover {
+            background-color: #f9fbfd;
+        }
+        .action-links a {
+            display: inline-block;
+            margin: 0 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .edit-link {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .delete-link {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .edit-link:hover {
+            background-color: #27ae60;
+        }
+        .delete-link:hover {
+            background-color: #c0392b;
+        }
+        @media (max-width: 768px) {
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🏫 院系管理系统</h1>
+        <p class="subtitle">高效管理学院组织架构</p>
+    </header>
+
+    <a href="/department/add" class="btn-add">+ 新增院系</a>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>院系名称</th>
+                <th>楼栋</th>
+                <th>专业方向</th>
+                <th>院长</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="dept : ${departments}">
+                <td th:text="${dept.id}"></td>
+                <td th:text="${dept.departmentName}"></td>
+                <td th:text="${dept.building}"></td>
+                <td th:text="${dept.major}"></td>
+                <td th:text="${dept.dean}"></td>
+                <td class="action-links">
+                    <a class="edit-link" th:href="@{/department/edit/{id}(id=${dept.id})}">编辑</a>
+                    <a class="delete-link"
+                       th:href="@{/department/delete/{id}(id=${dept.id})}"
+                       onclick="return confirm('确定要删除【' + this.closest('tr').cells[1].textContent + '】吗？')">删除</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
